@@ -1,0 +1,22 @@
+# Signing keys & certificates (never commit private keys)
+keys/
+*.pk8
+*.pem
+*.jks
+*.keystore
+
+# Build artifacts & archives
+*.apk
+*.zip
+build/
+out/
+*.class
+*.dex
+
+# OS & IDE files
+.DS_Store
+.idea/
+*.iml
+.vscode/
+__pycache__/
+*.pyc

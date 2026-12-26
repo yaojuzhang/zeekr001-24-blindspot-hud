@@ -1,0 +1,33 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.zeekr.mirror.sidepanel.hud"
+ android:versionCode="31011" android:versionName="3.10.11">
+ <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="34"/>
+ <uses-permission android:name="android.permission.CAMERA"/>
+ <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+ <!-- Observation only. The sole overlay used is the public TYPE_APPLICATION_OVERLAY. -->
+ <uses-permission android:name="android.permission.INTERNAL_SYSTEM_WINDOW"/>
+ <uses-permission android:name="android.car.permission.READ_CAR_EXTERIOR_LIGHTS"/>
+ <uses-permission android:name="android.car.permission.CAR_EXTERIOR_LIGHTS"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+ <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+ <uses-feature android:name="android.hardware.camera" android:required="false"/>
+ <uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
+ <application android:label="24款001补盲" android:icon="@drawable/icon" android:allowBackup="false"
+ android:theme="@android:style/Theme.Material.NoActionBar" android:hardwareAccelerated="true" android:resizeableActivity="true">
+   <uses-library android:name="android.car" android:required="false"/>
+   <activity android:name="com.zeekrview.parked.Main" android:exported="true" android:launchMode="singleTop" android:screenOrientation="sensorLandscape">
+     <intent-filter>
+       <action android:name="android.intent.action.MAIN"/>
+       <category android:name="android.intent.category.LAUNCHER"/>
+     </intent-filter>
+   </activity>
+   <activity android:name="com.zeekrview.parked.RearActivity" android:exported="false" android:launchMode="singleTop"
+    android:excludeFromRecents="true" android:taskAffinity="com.zeekr.mirror.sidepanel.hud.rear"
+    android:screenOrientation="sensorLandscape" android:theme="@android:style/Theme.Material.NoActionBar"
+    android:hardwareAccelerated="true"/>
+   <service android:name="com.zeekrview.parked.DisplayService" android:exported="false" android:stopWithTask="false" android:foregroundServiceType="camera|specialUse">
+     <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="User-initiated alignment chart for stationary testing of the selected display without a camera."/>
+   </service>
+ </application>
+</manifest>
